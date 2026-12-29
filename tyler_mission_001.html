@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TYLER // TERMINAL 001</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#10251d 0,#07110e 55%,#030706 100%);color:#a8ffc8;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;display:grid;place-items:center;padding:20px}
+.panel{width:min(100%,620px);border:1px solid #28784c;background:#06110deF;box-shadow:0 0 35px #00ff7720;border-radius:14px;padding:clamp(18px,4vw,30px)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #24563a;padding-bottom:14px;color:#65e99a;font-size:12px;letter-spacing:1px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#45f58c;box-shadow:0 0 10px #45f58c;margin-right:7px}
+h1{font-size:clamp(25px,7vw,38px);letter-spacing:2px;margin:24px 0 6px;color:#8dffb7;text-shadow:0 0 18px #24bb67}
+.sub{color:#7cb994;font-size:13px;line-height:1.6}
+.notice{border-left:3px solid #4bea88;background:#0c2117;padding:12px 14px;margin:20px 0;line-height:1.6;font-size:14px}
+h2{font-size:15px;color:#83f6a9;margin:22px 0 10px}
+.clue{padding:11px 12px;margin:8px 0;border:1px solid #1b4930;border-radius:7px;background:#091a12;line-height:1.55;font-size:14px}
+.clue b{color:#d2ffe0}
+label{display:block;font-size:13px;margin:20px 0 8px}
+input{width:100%;padding:14px;background:#020906;border:1px solid #3b9860;border-radius:7px;color:#baffcf;font:inherit;font-size:22px;letter-spacing:12px;text-align:center;outline:none}
+input:focus{box-shadow:0 0 0 3px #39d87530}
+button{font:inherit;border:1px solid #42d879;background:#103b24;color:#c9ffda;padding:12px 15px;border-radius:7px;cursor:pointer}
+button:hover{background:#175331}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+#result{min-height:30px;margin-top:16px;line-height:1.5;font-size:14px}
+.success{border:1px solid #42d879;background:#0c2417;padding:18px;border-radius:9px;margin-top:18px}
+.success h2{font-size:22px;margin:0 0 12px}
+.hidden{display:none}
+footer{border-top:1px solid #24563a;margin-top:24px;padding-top:13px;color:#57866a;font-size:11px;display:flex;justify-content:space-between;gap:10px}
+</style>
+</head>
+<body>
+<main class="panel">
+ <div class="top"><span><span class="dot"></span>SECURE TERMINAL</span><span>ACCESS NODE 001</span></div>
+ <h1>TYLER // LOGIN</h1>
+ <p class="sub">UNAUTHORIZED ACCESS DETECTED<br>Agent Tyler, your identity has been flagged.</p>
+ <div class="notice">A message is locked behind a 3-digit access code. Solve all three clues to unlock the terminal.</div>
+ <h2>ENCRYPTED CLUES</h2>
+ <div class="clue"><b>01 //</b> The first digit is the number of letters in the word <b>CAT</b>.</div>
+ <div class="clue"><b>02 //</b> The second digit is the number of sides on a stop sign.</div>
+ <div class="clue"><b>03 //</b> The third digit is the answer to <b>2 + 3</b>.</div>
+ <label for="code">ENTER 3-DIGIT ACCESS CODE</label>
+ <input id="code" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="•••" aria-label="Three digit access code">
+ <div class="actions"><button id="submit">UNLOCK TERMINAL</button><button id="hint">REQUEST HINT</button></div>
+ <div id="result" role="status" aria-live="polite"></div>
+ <section id="success" class="success hidden">
+  <h2>⚠ SYSTEM COMPROMISED ⚠</h2>
+  <p>YOU'VE BEEN HACKED!</p>
+  <p style="font-size:24px;color:#a8ffc8;font-weight:bold">JUST KIDDING. 😂</p>
+  <p>It's just Deacon. Have a great day, Tyler.</p>
+  <p style="color:#6fbd8b;font-size:12px">MISSION 001 COMPLETE // YOU MAY CLOSE THIS WINDOW</p>
+ </section>
+ <footer><span>DEACON SYSTEMS</span><span>THIS IS A JOKE • NOT A REAL HACK</span></footer>
+</main>
+<script>
+const input=document.getElementById('code'), result=document.getElementById('result');
+let hints=0;
+function unlock(){
+ const value=input.value.trim();
+ if(value==='385'){
+  document.getElementById('success').classList.remove('hidden');
+  result.textContent='ACCESS GRANTED. Welcome, Agent Tyler.';
+  document.getElementById('submit').disabled=true;
+  input.disabled=true;
+ }else{
+  result.textContent='ACCESS DENIED. That code did not work. Check the clues and try again.';
+ }
+}
+document.getElementById('submit').addEventListener('click',unlock);
+input.addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+document.getElementById('hint').addEventListener('click',()=>{
+ hints++;
+ const messages=[
+  'Hint 1: The first answer is a very common pet.',
+  'Hint 2: A stop sign is an octagon. An octagon has eight sides.',
+  'Final hint: Put the three clue answers in order: 3, 8, then 5.'
+ ];
+ result.textContent=messages[Math.min(hints-1,2)];
+});
+</script>
+</body>
+</html>
